@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-14
+
+A release of the manager on `zangbundel.nl` now that the Zangbundel app is public on the App Store and Google Play, tried as `0.3.3-dev.1` on the test instance. The *Zangbundel-app* panel shows both stores' badges and says which app imports libraries (webappGUI GD-49); the wiki and the privacy statement name both stores. The gate is in `design/test-results/2026-12-14-release-gate-0.3.3.md`.
+
+### Changed
+- **Version `0.3.3`.**
+- **Version `0.3.3-dev.1`** for the first trial towards 0.3.3 on the test instance: the store badges (GD-49) and the wiki's store links.
+
 ### Added
 - **C11 done:** the app is public on Google Play and the App Store (checked 2026-12-14); M7's exit waits for C2, C4 and C10.
 - **The app's store badges** (webappGUI draft 0.44, GD-49): the Zangbundel app is on the App Store (iPhone) and Google Play (Android).
