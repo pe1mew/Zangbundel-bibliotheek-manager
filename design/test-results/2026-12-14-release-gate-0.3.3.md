@@ -32,8 +32,10 @@ These checks ran on the working tree with `version.js` at `0.3.3`. The browser c
 
 | Check | Result | How |
 |---|---|---|
-| Release build | *To do.* | `build.py build --src webapp/src --name manager --version 0.3.3`, with no `--allow-dirty`, twice |
-| SC-08 SRI | *To do.* | Recomputed from `dist/manager-0.3.3` |
-| SC-03, SC-05, SC-06 on the release | *To do.* | `drive.mjs all dist/manager-0.3.3` |
-| SC-09 manifest | *To do.* | `zbm-release verify` on contabo6 |
-| SC-01 headers | *To do.* | `check_headers.py test.zangbundel.nl --auth remko --app --hsts-min 2592000`; `check_headers.py zangbundel.nl --app --hsts-min 2592000` |
+| Release build | **Passed.** `dist/manager-0.3.3`, 36 files, from commit `0f9619d` with the signed tag `v0.3.3` (good signature). `source_dirty: false`. Built twice: every file was byte-identical (SR-10). The bundle is `assets/main.ff43574dab7d.js`. | `build.py build --src webapp/src --name manager --version 0.3.3`, with no `--allow-dirty`, twice |
+| SC-08 SRI | **Passed.** 21 integrity attributes in the release's pages, all matching their files. | Recomputed from `dist/manager-0.3.3` |
+| SC-03, SC-05, SC-06 on the release | **Passed in Edge and Firefox,** every step in both. | `drive.mjs all dist/manager-0.3.3` |
+| SC-09 manifest | **Passed.** `zbm-release verify` gives `ok` for `test.zangbundel.nl manager-0.3.3 (36 files)` and `zangbundel.nl manager-0.3.3 (36 files)`. Both hosts run the one upload, `upload-20261214T183627Z-2939931.tar`, whose SHA-256 `b78c4479…401f` equals the pack's; `zbm-release` reported "built from tag v0.3.3". | `zbm-release verify` on contabo6 |
+| SC-01 headers | **Passed on both hosts,** with `--hsts-min 2592000`. Test instance: 25 of 25 (the owner, 2026-12-14). Production: 27 of 27 (the agent, 2026-12-14); the six new rows are the badges. Production serves `assets/main.ff43574dab7d.js`, the release's bundle. `/wiki/nl/`, `/wiki/en/getting-started/` and `/nl/privacy.html` answer 200; the wiki's store links carry `rel="noopener noreferrer"`, and the privacy statement names both stores. | `check_headers.py test.zangbundel.nl --auth remko --app --hsts-min 2592000`; `check_headers.py zangbundel.nl --app --hsts-min 2592000` |
+
+**Released 2026-12-14, as SR-84 says:** the owner activated the upload on `test.zangbundel.nl` first, and after its checks activated the same upload on `zangbundel.nl`. To go back: `zbm-release switch zangbundel.nl manager-0.3.2`.
