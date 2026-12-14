@@ -206,7 +206,13 @@ h3 { font-size: 16px; color: var(--secondary); text-transform: uppercase; letter
 .ack { display: flex; gap: 10px; align-items: center; margin-top: 12px; cursor: pointer; min-height: 44px; }
 .ack input { width: 20px; height: 20px; accent-color: var(--fire-orange); }
 .badges { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 18px 0 10px; }
+.badges { gap: 16px; }
 .badges img { height: 58px; width: auto; display: block; }
+/* GQ-24: each badge 44 px high as seen. Apple's SVG has no margin; Google's and F-Droid's PNGs have transparent
+   padding (Google's nl and de 29 of 250 px above and below, en and F-Droid 41), which the negative margins take back */
+.badges .badge-as img { height: 44px; }
+.badges .badge-gp img { height: 58px; margin: -7px 0; }
+.badges .badge-gp.en img, .badges .soonbadge img { height: 66px; margin: -11px; }
 .badges a:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 2px; border-radius: 8px; }
 .linkgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .linkgrid div div { margin: 4px 0; }
@@ -524,7 +530,6 @@ textarea { font: inherit; }
      flex-centred box then overflows above the top, where it cannot be scrolled to (the owner's phone, 2026-11-10) */
   .narrow { display: flex; flex: 1; padding: 24px 16px; overflow-y: auto; }
   .narrowbox { margin: auto; max-width: 560px; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .narrowbox .badges img { height: 48px; }
   .narrowbox .linkgrid { grid-template-columns: 1fr; }
   .narrowbox a { color: var(--sky-blue); }
 }

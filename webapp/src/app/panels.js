@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The bottom bar (webappGUI GD-04, GD-14, GD-17, GD-23, GD-39) and the panels it opens: *Android-app*
-// (GD-15, GD-35) and *Over* (SR-52); implementationPlan M4.4. The library and key buttons are
+// The bottom bar (webappGUI GD-04, GD-14, GD-17, GD-23, GD-39) and the panels it opens: *Zangbundel-app*
+// (GD-15, GD-35, GD-49) and *Over* (SR-52); implementationPlan M4.4. The library and key buttons are
 // drawn now and work from M5 and M6; until then they say so. *Controle* works from M4.5.
 
 import { el, extLink, icon, pageLink } from './dom.js';
@@ -9,8 +9,10 @@ import { counts } from './check.js';
 import { t, tParts } from './i18n.js';
 import { VERSION } from './version.js';
 
-// GD-15: where the panel's links go; https only (dom.js extLink).
+// GD-15, GD-49: where the panel's links go; https only (dom.js extLink).
 export const LINKS = Object.freeze({
+  appStore: 'https://apps.apple.com/app/zangbundel/id6843350688',
+  play: 'https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app',
   apk: 'https://github.com/pe1mew/Zangbundel/releases/latest',
   appRepo: 'https://github.com/pe1mew/Zangbundel',
   managerRepo: 'https://github.com/pe1mew/Zangbundel-bibliotheek-manager',
@@ -27,19 +29,30 @@ function navButton(name, label, { onClick, disabled, title, dot, ariaLabel, extr
     title: title || label, 'aria-label': ariaLabel || null, 'data-key': label, 'aria-haspopup': popup || null, 'aria-expanded': popup ? 'false' : null, on: onClick ? { click: onClick } : undefined }, [dot ? el('span', { class: 'dot' }, []) : null, icon(name), el('span', {}, [label])]);
 }
 
+/** GD-49: a store's badge as a link; the picture is the CSS background of its class (the build names the file). */
+function storeBadge(lang, href, kind, label) {
+  return el('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'storelink' }, [
+    el('span', { class: `storebadge ${kind}-${lang}`, role: 'img', 'aria-label': t(lang, label) }, []),
+    el('span', { class: 'sr' }, [` ${t(lang, 'newTab')}`]),
+  ]);
+}
+
 /**
- * GD-15, GD-35: the Android app's panel content, also on the narrow page (GD-32). The Google Play
- * badge is left out until the app is listed there; the F-Droid badge is greyed with *binnenkort*.
+ * GD-15, GD-35, GD-49: the Zangbundel app's panel content, also on the narrow page (GD-32). The App Store
+ * badge first, then Google Play, both in the interface language; F-Droid's greyed with *binnenkort*.
  */
 export function androidContent(lang) {
   const ext = (href, text) => extLink(href, text, t(lang, 'newTab'));
   return [
     el('div', { class: 'badges' }, [
+      storeBadge(lang, LINKS.appStore, 'as', 'asBadge'),
+      storeBadge(lang, LINKS.play, 'gp', 'playBadge'),
       el('span', { class: 'soonbadge' }, [
         el('span', { class: 'fdroid', role: 'img', 'aria-label': t(lang, 'fdroidBadge') }, []),
         el('span', { class: 'soonlabel' }, [t(lang, 'soon')]),
       ]),
     ]),
+    el('p', {}, [t(lang, 'appsLine')]),
     el('p', {}, tParts(lang, 'apkLine', { link: ext(LINKS.apk, 'GitHub') })),
     el('div', { class: 'linkgrid' }, [
       el('div', {}, [
@@ -53,6 +66,7 @@ export function androidContent(lang) {
         el('p', {}, [ext(LINKS.managerRepo, t(lang, 'managerWord'))]),
       ]),
     ]),
+    el('p', { class: 'muted small storetm' }, [t(lang, 'storeTm')]),   // GD-49: Apple's and Google's trademark lines
   ];
 }
 

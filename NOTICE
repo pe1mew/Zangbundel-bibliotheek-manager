@@ -9,9 +9,10 @@ licensed under CC BY-SA 4.0 (credit: Remko Welling, PE1MEW). The splash shows th
 background photograph (webapp/mock/img/backdrop-3200x1440.webp), CC BY-SA 4.0, same credit.
 The web app's icons use path data from Google's Material Icons, licensed under
 the Apache License, Version 2.0.
-The mock shows two third-party store badges, unchanged, as links to the app's store
-pages: webapp/mock/img/google-play-badge-nl.png (Google Play and the Google Play
-logo are trademarks of Google LLC) and webapp/mock/img/f-droid-badge-nl.png
+The mock and the web app show third-party store badges, unchanged, as links to the app's
+store pages: app-store-badge-<nl|en|de>.svg (App Store and the Apple logo are trademarks
+of Apple Inc., registered in the U.S. and other countries), google-play-badge-<nl|en|de>.png
+(Google Play and the Google Play logo are trademarks of Google LLC) and f-droid-badge-nl.png
 (F-Droid's badge, CC BY-SA 3.0, credit F-Droid; gitlab.com/fdroid/artwork). See license.md.
 The placeholder pages (webapp/placeholder/, webapp/test-holding/) use copies of the app icon
 and of both badges, and the web app (webapp/src/assets/) copies of the app icon and the

@@ -1,0 +1,5 @@
+{{- /* SPDX-License-Identifier: Apache-2.0 */ -}}
+{{- /* Links in the Markdown: a link to another site gets rel="noopener noreferrer" (securityAssessment SR-53). */ -}}
+{{- $u := urls.Parse .Destination -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $u.IsAbs }} rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
+{{- /* no newline after the link */ -}}

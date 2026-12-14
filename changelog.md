@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+- **C11 done:** the app is public on Google Play and the App Store (checked 2026-12-14); M7's exit waits for C2, C4 and C10.
+- **The app's store badges** (webappGUI draft 0.44, GD-49): the Zangbundel app is on the App Store (iPhone) and Google Play (Android).
+  - **The panel:** the bottom-bar button *Android-app* is now *Zangbundel-app*. Its panel, also on the narrow page, shows Apple's black *Download in de App Store* badge first, then the *Google Play* badge, both in the interface language and linking to the stores. F-Droid's badge is still greyed.
+  - **The text:** a line says that libraries are imported in the Android app and that the iPhone app only sings along, and the panel ends with Apple's and Google's trademark lines.
+  - **The files:** the badges are Apple's and Google's, unaltered, served by the site and shown at 44 px high. `license.md` and `NOTICE` list them.
+  - **The privacy statement** (nl, en, de, also in `maintenance/`) names the two stores beside GitHub.
+- **The wiki names both stores** (nl, en, de): *Handleiding* and *Aan de slag* §8 link to Google Play, the App Store and the APK on GitHub, and say that only the Android app imports libraries. A Hugo link hook gives links to other sites `rel="noopener noreferrer"` (SR-53).
+
 ## [0.3.2] - 2026-11-17
 
 A feature release of the manager on `zangbundel.nl`, from a reviewer's points on the test instance, tried there as `0.3.2-dev.1` and `-dev.2`. The language button keeps its place in every language (issue #1), and a song's ID can be made again from its title until the library is first downloaded with the song (issue #5, FDS draft 0.14). HSTS went to one month on both hosts the same day. The gate is in `design/test-results/2026-11-17-release-gate-0.3.2.md`.

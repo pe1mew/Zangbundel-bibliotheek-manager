@@ -34,4 +34,6 @@ Met een sleutel onderteken je de bibliotheek, zodat de app laat zien dat hij van
 
 ## 8. In de app {#app}
 
-Importeer het bestand in de Zangbundel-app. De app controleert het met dezelfde regels en toont of het ondertekend is, en door wie.
+Importeer het bestand in de Zangbundel-app voor Android. De app controleert het met dezelfde regels en toont of het ondertekend is, en door wie. Je installeert de app uit [Google Play](https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app), of als ondertekende APK van [GitHub](https://github.com/pe1mew/Zangbundel/releases/latest).
+
+De app voor iPhone, uit de [App Store](https://apps.apple.com/app/zangbundel/id6843350688), importeert geen bibliotheken. Hij zingt mee bij een kampvuur dat een Android-telefoon leidt, en toont de liedjes die de leider uit zijn bibliotheken kiest.

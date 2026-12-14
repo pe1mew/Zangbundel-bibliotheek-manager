@@ -6,4 +6,6 @@ Mit der **Zangbundel Bibliotheksverwaltung** erstellst, prüfst und bearbeitest 
 
 Alles geschieht in deinem eigenen Browser. Deine Lieder und dein Schlüssel gehen nicht an den Server, und nichts bleibt gespeichert, wenn du die Seite schließt. Nur https://zangbundel.nl ist die Bibliotheksverwaltung.
 
+Die Zangbundel-App gibt es für Android bei [Google Play](https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app) und für iPhone im [App Store](https://apps.apple.com/app/zangbundel/id6843350688). Bibliotheken importierst du in der App für Android; die App für iPhone singt nur mit.
+
 Dieses Handbuch gibt es auf Niederländisch, Englisch und Deutsch.

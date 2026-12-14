@@ -341,11 +341,26 @@ svg.sev-ok { fill: var(--fire-orange); }
 .ack input { width: 20px; height: 20px; accent-color: var(--fire-orange); flex: none; }
 .blocked { border-left: 3px solid var(--fire-orange); padding: 6px 12px; background: var(--bg); border-radius: 0 8px 8px 0; }
 
-/* ---- The Android panel (GD-15, GD-35) ---- */
-.badges { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 18px 0 10px; }
+/* ---- The Zangbundel-app panel (GD-15, GD-35, GD-49) ---- */
+/* GD-49: every badge 44 px high as seen, the App Store's first. Apple's SVG has no margin (119.66 × 40); Google's
+   and F-Droid's PNGs are 646 × 250 with transparent padding (Google's nl and de 29 px above and below, en and
+   F-Droid's 41 px all round), which the box cuts off: the file itself is shown unaltered. */
+.badges { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 18px 0 10px; }
+.storelink { display: block; border-radius: 8px; }
+.storelink:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 2px; }
+.storebadge { display: block; height: 44px; background: center / contain no-repeat; }
+.as-nl, .as-en, .as-de { width: 132px; }
+.as-nl { background-image: url(app-store-badge-nl.svg); }
+.as-en { background-image: url(app-store-badge-en.svg); }
+.as-de { background-image: url(app-store-badge-de.svg); }
+.gp-nl, .gp-de { width: 150px; background-size: 150px 58px; }
+.gp-en { width: 149px; background-size: 171px 66px; }
+.gp-nl { background-image: url(google-play-badge-nl.png); }
+.gp-en { background-image: url(google-play-badge-en.png); }
+.gp-de { background-image: url(google-play-badge-de.png); }
 .soonbadge { position: relative; display: inline-block; }
 .fdroid {                             /* F-Droid's Dutch badge, greyed until the app is in F-Droid (GD-35) */
-  display: block; width: 150px; height: 58px; background: url(f-droid-badge-nl.png) left center / contain no-repeat;
+  display: block; width: 149px; height: 44px; background: url(f-droid-badge-nl.png) center / 171px 66px no-repeat;
   filter: grayscale(1); opacity: .6;
 }
 .soonlabel {
@@ -355,6 +370,7 @@ svg.sev-ok { fill: var(--fire-orange); }
 .linkgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .linkgrid p { margin: 4px 0; }
 .linkgrid h3 { margin-bottom: 4px; }
+.storetm { margin-top: 16px; }                     /* GD-49: the trademark lines */
 
 /* ---- Splash in the centre, with the app's photograph (GD-03, GD-27, GD-30) ---- */
 .splash {

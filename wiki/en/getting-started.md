@@ -34,4 +34,6 @@ A key signs the library, so the app shows that it comes from you. Make a key onc
 
 ## 8. In the app {#app}
 
-Import the file in the Zangbundel app. The app checks it with the same rules and shows whether it is signed, and by whom.
+Import the file in the Zangbundel app for Android. The app checks it with the same rules and shows whether it is signed, and by whom. You install the app from [Google Play](https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app), or as a signed APK from [GitHub](https://github.com/pe1mew/Zangbundel/releases/latest).
+
+The iPhone app, from the [App Store](https://apps.apple.com/app/zangbundel/id6843350688), does not import libraries. It sings along with a campfire that an Android phone leads, and shows the songs the leader chooses from their libraries.

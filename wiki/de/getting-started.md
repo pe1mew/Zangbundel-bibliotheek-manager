@@ -34,4 +34,6 @@ Mit einem Schlüssel signierst du die Bibliothek, damit die App zeigt, dass sie 
 
 ## 8. In der App {#app}
 
-Importiere die Datei in die Zangbundel-App. Die App prüft sie mit denselben Regeln und zeigt, ob sie signiert ist und von wem.
+Importiere die Datei in die Zangbundel-App für Android. Die App prüft sie mit denselben Regeln und zeigt, ob sie signiert ist und von wem. Du installierst die App aus [Google Play](https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app) oder als signierte APK von [GitHub](https://github.com/pe1mew/Zangbundel/releases/latest).
+
+Die App für iPhone, aus dem [App Store](https://apps.apple.com/app/zangbundel/id6843350688), importiert keine Bibliotheken. Sie singt bei einem Lagerfeuer mit, das ein Android-Telefon leitet, und zeigt die Lieder, die der Leiter aus seinen Bibliotheken wählt.

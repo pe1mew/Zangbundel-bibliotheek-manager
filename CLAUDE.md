@@ -13,8 +13,8 @@ framework: agent-ready-projects v1.49.2
 The bibliotheek-manager is the **Editor** of `design/FDS.md`: an application in which scout leaders with average computer skills create, check, edit and optionally sign song libraries for the Zangbundel app, and save them as one ZIP. The Zangbundel app imports that ZIP, applies the same validation rules and shows whether it is signed and by which key. The FDS is at draft 0.14. The Editor is a static web app in `webapp/`, built and checked through M0 to M6 (checked in Chromium, Edge and Firefox; Safari accepted as untested).
 - **Live:** `zangbundel.nl` and `test.zangbundel.nl` both serve `manager-0.3.2` (tag `v0.3.2`, since 2026-11-17; gate `design/test-results/2026-11-17-release-gate-0.3.2.md`), with the wiki at `/wiki/<lang>/`. Hourly integrity check with Kuma push; HSTS at one month (ramp step 3, since 2026-11-17; step 4 from 2026-12-17).
 - **M7 runs as the completion plan C1 to C12** (`design/implementationPlan.md`):
-  - **Done by the agent:** C1 (SR-75 copy), C3 (HSTS step), C6 (SR re-assessment, SA draft 0.19), C7 (accessibility), C8 (sets reorder), C9 (the wiki, content to be read by the owner), C10's guide (`docs/tester-guide.md`) and C5 (Edge and Firefox; Safari accepted as untested).
-  - **Open, the owner's:** C2 (outside monitor, CT watch), C4 (DNS), C10 (testers), C11 (only the app's public 0.5.0 release; the import passed 2026-11-12), SF-22 (a ruleset on `main`).
+  - **Done by the agent:** C1 (SR-75 copy), C3 (HSTS step), C6 (SR re-assessment, SA draft 0.19), C7 (accessibility), C8 (sets reorder), C9 (the wiki, content to be read by the owner), C10's guide (`docs/tester-guide.md`) and C5 (Edge and Firefox; Safari accepted as untested). C11 is done (2026-12-14): the app is public on Google Play and the App Store.
+  - **Open, the owner's:** C2 (outside monitor, CT watch), C4 (DNS), C10 (testers), SF-22 (a ruleset on `main`).
   - **C12:** `v0.3.0` released on 2026-11-12 with the full gate (`design/test-results/2026-11-12-release-gate-0.3.0.md`), with the items above still open (the owner's decision). M7's exit waits for them.
 
 ## Before You Start

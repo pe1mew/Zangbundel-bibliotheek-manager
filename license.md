@@ -42,11 +42,13 @@ Copies of these in the web app carry the same licences. The app icon may be shar
 
 ## Third-party store badges
 
-The mock's *Android-app* panel (`design/webappGUI.md` GD-15) shows two official badges, unchanged, as links to the app's pages in those stores. They are not covered by this project's licences:
+The *Zangbundel-app* panel (`design/webappGUI.md` GD-15, GQ-24; *Android-app* before 2026-12-14) shows official store badges, unchanged, as links to the app's pages in those stores, in the mock (`webapp/mock/img/`) and in the web app (`webapp/src/assets/`). They are not covered by this project's licences:
 
 | File | Source (downloaded 2026-11-06) | Terms |
 |---|---|---|
 | `webapp/mock/img/google-play-badge-nl.png` | `play.google.com/intl/en_us/badges/static/images/badges/nl_badge_web_generic.png` | Google's badge guidelines (`play.google.com/intl/en_us/badges/`): used unaltered, linking to the app on Google Play, with the notice "Google Play and the Google Play logo are trademarks of Google LLC." |
+| `app-store-badge-nl.svg`, `-en.svg`, `-de.svg` | `toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/nl-nl` (and `en-us`, `de-de`), downloaded 2026-12-14 | Apple's App Store marketing guidelines (`developer.apple.com/app-store/marketing/guidelines/`): the artwork Apple provides, unaltered, the black badge, first among the badges, at least 40 px high, linking to the app on the App Store, with the credit "App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries." |
+| `google-play-badge-en.png`, `-de.png` | `play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png` (and `de_`), downloaded 2026-12-14; `-nl.png` as above | As the Dutch badge above; Google's rule that its badge is as large as the other stores' badges or larger. |
 | `webapp/mock/img/f-droid-badge-nl.png` | `fdroid.gitlab.io/artwork/badge/get-it-on-nl.png` | CC BY-SA 3.0, as F-Droid's badge page states (`f-droid.org/docs/Badges/`, checked 2026-11-06: "The badges are licensed CC-BY-SA-3.0 and the scripts GPL-3.0-or-later"); credit "F-Droid". Used unaltered; F-Droid intends the badges to link to apps in its main repository (GD-35: no link until the app is there). |
 
 The placeholder of `zangbundel.nl` (`webapp/placeholder/assets/`) uses the same two badge files and the app icon, unchanged as files; the page shows the badges greyed with *binnenkort* and without a link (GD-35), and names the trademark and the F-Droid licence in its footer. The test holding page (`webapp/test-holding/assets/`) uses the app icon. The web app (`webapp/src/assets/`) uses the app icon and the background photograph, unchanged, under CC BY-SA 4.0 as above.

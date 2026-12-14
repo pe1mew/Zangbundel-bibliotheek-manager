@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unit tests of webapp/src/app/panels.js and i18n.js tParts (webappGUI GD-14, GD-15, GD-35;
+// Unit tests of webapp/src/app/panels.js and i18n.js tParts (webappGUI GD-14, GD-15, GD-35, GD-49;
 // securityAssessment SR-52; implementationPlan M4.4), with a stand-in document as in dom.test.mjs.
 // The dialogs themselves (<dialog>, showModal) are checked in the browser. Run: node --test webapp/tests/
 import { test } from 'node:test';
@@ -30,12 +30,12 @@ const textOf = (node) => [...walk(node)].map((n) => n.text || '').join('');
 
 test('tParts puts elements in place of placeholders, and keeps the rest as text', () => {
   const a = { tag: 'a' };
-  assert.deepEqual(tParts('nl', 'apkLine', { link: a }), ['Download de ondertekende APK van ', a, '.']);
+  assert.deepEqual(tParts('nl', 'apkLine', { link: a }), ['Of download de ondertekende APK voor Android van ', a, '.']);
   assert.deepEqual(tParts('en', 'appName'), ['Zangbundel library manager']);
   assert.throws(() => tParts('nl', 'noSuchKey'), /no text/);
 });
 
-test('GD-15, GD-35, M7.6: the Android panel links other sites by https without a referrer, and the manager’s manual on this site; all in a new tab; no Google Play', () => {
+test('GD-15, GD-35, GD-49, M7.6: the app panel links other sites by https without a referrer, and the manager’s manual on this site; all in a new tab', () => {
   for (const lang of LANGUAGES) {
     const nodes = androidContent(lang).flatMap((n) => [...walk(n)]);
     const links = nodes.filter((n) => n.tag === 'a');
@@ -50,7 +50,16 @@ test('GD-15, GD-35, M7.6: the Android panel links other sites by https without a
       }
     }
     assert.ok(nodes.some((n) => n.attrs && n.attrs.class === 'fdroid' && n.attrs.role === 'img' && n.attrs['aria-label']));
-    assert.doesNotMatch(androidContent(lang).map(textOf).join(' '), /google/i);
+    // GD-49: the App Store's badge first, then Google Play's, in the interface language, each a link with a name
+    const badges = nodes.filter((n) => n.attrs && n.attrs.role === 'img');
+    assert.deepEqual(badges.map((n) => n.attrs.class), [`storebadge as-${lang}`, `storebadge gp-${lang}`, 'fdroid'], lang);
+    const stores = links.filter((a) => a.attrs.class === 'storelink');
+    assert.deepEqual(stores.map((a) => a.attrs.href), [LINKS.appStore, LINKS.play]);
+    for (const a of stores) assert.ok(a.children[0].attrs['aria-label'] && textOf(a).trim(), lang);
+    const text = androidContent(lang).map(textOf).join(' ');
+    assert.match(text, /Apple Inc\./);                       // the trademark lines
+    assert.match(text, /Google LLC/);
+    assert.match(text, /iPhone/);                            // which app imports libraries
   }
 });
 

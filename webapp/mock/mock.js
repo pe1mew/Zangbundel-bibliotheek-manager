@@ -959,14 +959,19 @@ const LINKS = {
   managerRepo: 'https://github.com/pe1mew/Zangbundel-bibliotheek-manager',
   manualNl: 'https://github.com/pe1mew/Zangbundel/wiki/Handleiding', manualEn: 'https://github.com/pe1mew/Zangbundel/wiki/Manual',
   managerManual: 'https://github.com/pe1mew/Zangbundel-bibliotheek-manager/wiki',
+  appStore: 'https://apps.apple.com/app/zangbundel/id6843350688',                  // GQ-24
+  play: 'https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app',
 };
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function androidHtml() {
+  // GQ-24: the App Store first, black (Apple's rules); Google Play no smaller; both in the interface language
   return `<div class="badges">
-      <span class="soonbadge"><img src="img/google-play-badge-nl.png" alt="Ontdek het op Google Play"><span>${t('soon')}</span></span>
-      <span class="soonbadge"><img src="img/f-droid-badge-nl.png" alt="Verkrijg op F-Droid"><span>${t('soon')}</span></span>
+      <a class="badge-as" href="${LINKS.appStore}" target="_blank" rel="noopener noreferrer"><img src="img/app-store-badge-${S.lang}.svg" alt="${esc(t('asBadge'))}"></a>
+      <a class="badge-gp ${S.lang}" href="${LINKS.play}" target="_blank" rel="noopener noreferrer"><img src="img/google-play-badge-${S.lang}.png" alt="${esc(t('playBadge'))}"></a>
+      <span class="soonbadge"><img src="img/f-droid-badge-nl.png" alt="${esc(t('fdroidBadge'))}"><span>${t('soon')}</span></span> ${gd('GQ-24')}
     </div>
-    <p class="small" style="margin-top:0">${t('apkLine', { link: ext(LINKS.apk, 'GitHub') })} ${gd('GD-35')}</p>
+    <p class="small" style="margin-top:0">${t('appsLine')}</p>
+    <p class="small">${t('apkLine', { link: ext(LINKS.apk, 'GitHub') })} ${gd('GD-35')}</p>
     <div class="linkgrid">
       <div><h3>${t('manual')}</h3><div>${t('manualApp')}: ${ext(LINKS.manualNl, 'Nederlands')} · ${ext(LINKS.manualEn, 'English')}</div>
         <div>${t('manualManager')}: ${ext(LINKS.managerManual, t('manualWord'))}</div></div>
