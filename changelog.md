@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-24
+
+A small release of the manager on `zangbundel.nl`: the Zangbundel app is in F-Droid, so its badge in the *Zangbundel-app* panel is a link like the other two (webappGUI GD-49), and the wiki and the privacy statement name F-Droid. Tried as `0.3.4-dev.1` on the test instance. The gate is in `design/test-results/2026-12-24-release-gate-0.3.4.md`.
+
 ### Changed
+- **Version `0.3.4`.**
 - **Version `0.3.4-dev.1`** for the first trial towards 0.3.4 on the test instance: F-Droid's badge as a link (GD-49).
 - **F-Droid's badge is a link** (webappGUI draft 0.45, GD-49 amended): the Zangbundel app is in F-Droid (0.7.0, since 2026-12-23), so the third badge of the *Zangbundel-app* panel is no longer greyed with *binnenkort*. It comes in the interface language, from F-Droid's current files (the Dutch one now reads *Ontdek het op F-Droid*), and the panel credits it (F-Droid, CC BY-SA 3.0). The mock follows; `license.md` and `NOTICE` list the files.
 - **The wiki and the privacy statement name F-Droid** (nl, en, de; the statement also in `maintenance/`).
