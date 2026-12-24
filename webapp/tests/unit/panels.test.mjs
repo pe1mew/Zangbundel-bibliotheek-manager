@@ -49,16 +49,16 @@ test('GD-15, GD-35, GD-49, M7.6: the app panel links other sites by https withou
         assert.equal(a.attrs.rel, 'noopener noreferrer');
       }
     }
-    assert.ok(nodes.some((n) => n.attrs && n.attrs.class === 'fdroid' && n.attrs.role === 'img' && n.attrs['aria-label']));
-    // GD-49: the App Store's badge first, then Google Play's, in the interface language, each a link with a name
+    // GD-49: the App Store's badge first, then Google Play's and F-Droid's, in the interface language, each a link with a name
     const badges = nodes.filter((n) => n.attrs && n.attrs.role === 'img');
-    assert.deepEqual(badges.map((n) => n.attrs.class), [`storebadge as-${lang}`, `storebadge gp-${lang}`, 'fdroid'], lang);
+    assert.deepEqual(badges.map((n) => n.attrs.class), [`storebadge as-${lang}`, `storebadge gp-${lang}`, `storebadge fd-${lang}`], lang);
     const stores = links.filter((a) => a.attrs.class === 'storelink');
-    assert.deepEqual(stores.map((a) => a.attrs.href), [LINKS.appStore, LINKS.play]);
+    assert.deepEqual(stores.map((a) => a.attrs.href), [LINKS.appStore, LINKS.play, LINKS.fdroid]);
     for (const a of stores) assert.ok(a.children[0].attrs['aria-label'] && textOf(a).trim(), lang);
     const text = androidContent(lang).map(textOf).join(' ');
     assert.match(text, /Apple Inc\./);                       // the trademark lines
     assert.match(text, /Google LLC/);
+    assert.match(text, /F-Droid, CC BY-SA 3\.0/);
     assert.match(text, /iPhone/);                            // which app imports libraries
   }
 });

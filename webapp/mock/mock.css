@@ -212,7 +212,7 @@ h3 { font-size: 16px; color: var(--secondary); text-transform: uppercase; letter
    padding (Google's nl and de 29 of 250 px above and below, en and F-Droid 41), which the negative margins take back */
 .badges .badge-as img { height: 44px; }
 .badges .badge-gp img { height: 58px; margin: -7px 0; }
-.badges .badge-gp.en img, .badges .soonbadge img { height: 66px; margin: -11px; }
+.badges .badge-gp.en img, .badges .badge-fd img { height: 66px; margin: -11px; }
 .badges a:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 2px; border-radius: 8px; }
 .linkgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .linkgrid div div { margin: 4px 0; }
@@ -513,14 +513,6 @@ textarea { font: inherit; }
   background: linear-gradient(90deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .35) 100%), url(img/backdrop-3200x1440.webp) right center / cover no-repeat;
 }
 .splash.photo h1, .splash.photo .muted { text-align: left; }
-
-/* Store badges until the app is public (GD-35) */
-.soonbadge { position: relative; display: inline-block; }
-.soonbadge img { filter: grayscale(1); opacity: .6; }
-.soonbadge span {
-  position: absolute; right: -6px; top: -8px; transform: rotate(6deg); background: var(--fire-orange); color: var(--night-blue-dark);
-  font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 6px; white-space: nowrap;
-}
 
 /* Narrow window (GD-32) */
 .narrow { display: none; }

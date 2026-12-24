@@ -961,14 +961,15 @@ const LINKS = {
   managerManual: 'https://github.com/pe1mew/Zangbundel-bibliotheek-manager/wiki',
   appStore: 'https://apps.apple.com/app/zangbundel/id6843350688',                  // GQ-24
   play: 'https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app',
+  fdroid: 'https://f-droid.org/packages/nl.pe1mew.zangbundel.app/',
 };
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function androidHtml() {
-  // GQ-24: the App Store first, black (Apple's rules); Google Play no smaller; both in the interface language
+  // GD-49: the App Store first, black (Apple's rules); Google Play no smaller; all in the interface language
   return `<div class="badges">
       <a class="badge-as" href="${LINKS.appStore}" target="_blank" rel="noopener noreferrer"><img src="img/app-store-badge-${S.lang}.svg" alt="${esc(t('asBadge'))}"></a>
       <a class="badge-gp ${S.lang}" href="${LINKS.play}" target="_blank" rel="noopener noreferrer"><img src="img/google-play-badge-${S.lang}.png" alt="${esc(t('playBadge'))}"></a>
-      <span class="soonbadge"><img src="img/f-droid-badge-nl.png" alt="${esc(t('fdroidBadge'))}"><span>${t('soon')}</span></span> ${gd('GQ-24')}
+      <a class="badge-fd" href="${LINKS.fdroid}" target="_blank" rel="noopener noreferrer"><img src="img/f-droid-badge-${S.lang}.png" alt="${esc(t('fdroidBadge'))}"></a> ${gd('GD-49')}
     </div>
     <p class="small" style="margin-top:0">${t('appsLine')}</p>
     <p class="small">${t('apkLine', { link: ext(LINKS.apk, 'GitHub') })} ${gd('GD-35')}</p>

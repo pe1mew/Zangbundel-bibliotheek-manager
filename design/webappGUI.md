@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | GUI design of the web app: screens, behaviour, look |
-| **Status** | Draft 0.44 |
-| **Date** | 2026-12-14 |
+| **Status** | Draft 0.45 |
+| **Date** | 2026-12-24 |
 | **Depends on** | `design/FDS.md` draft 0.7; the Zangbundel app's `design/guiDesign.md` v0.66 (section 9 colour reference) |
 | **Companion** | `design/webappTDS.md` (how the web app is built and deployed) |
 
@@ -383,6 +383,8 @@ The owner's answers to the open questions, and two further requests made during 
 
 The narrow page (GD-32) shows the same content. The badge files are files of the site (TD-08); a store page is opened only by the user's click, without a referrer (SR-21, SR-53), and the privacy statement names the two stores beside GitHub (SR-52).
 
+*Amended 2026-12-24: the app is in F-Droid (0.7.0, since 2026-12-23), so its badge is no longer greyed, as GD-35 foresaw.* It is the third badge, in the interface language like the others, and links to the app's page (`f-droid.org/packages/nl.pe1mew.zangbundel.app/`). F-Droid's Dutch badge now reads *Ontdek het op F-Droid*. The line with the trademarks also credits the badge (F-Droid, CC BY-SA 3.0), and the privacy statement names F-Droid. No badge says *binnenkort* any more.
+
 **GD-34 — Bar widths, folding and the language are remembered on this computer.** *(Resolves GQ-16.)* They are kept in the browser's local storage, on that computer only, and restored on the next visit (EDT-82). Nothing about a library or a key is kept there (EDT-02, EDT-64). If local storage is not available, the manager starts with the defaults.
 
 **GD-35 — Store badges say *binnenkort* until the app is there; the manager's manual is on its GitHub wiki.** *(Resolves GQ-19.)* In the Android panel (GD-15), a badge is shown greyed with *binnenkort* (*coming soon*) and no link while the app is not public in that store, except the Google Play badge, which is left out until the app is listed there: Google's badge guidelines allow it only unaltered (*amended 2026-11-07* by the owner, on the placeholder first); the GitHub APK link works now. The manager's manual lives on this repository's GitHub wiki (`github.com/pe1mew/Zangbundel-bibliotheek-manager/wiki`), like the app's.
@@ -479,6 +481,7 @@ The 1.1 view that the Editor now writes on every save (FDS §3.7) is not shown i
 | Draft 0.42 | 2026-11-16 | GD-48 resolves GQ-23 as proposed: the language button at the right end of the bottom bar, its menu right-aligned (issue #1). |
 | Draft 0.43 | 2026-12-14 | GQ-24: the app is on the App Store and Google Play; the *Zangbundel-app* panel with both stores' badges and a line on which app imports libraries. In the mock for the owner's look. |
 | Draft 0.44 | 2026-12-14 | GD-49 resolves GQ-24 as proposed: the *Zangbundel-app* panel with the App Store and Google Play badges, F-Droid's still greyed, and a line on which app imports libraries (amends GD-15, GD-35). |
+| Draft 0.45 | 2026-12-24 | GD-49 amended: the app is in F-Droid, so its badge is a link like the others, in the interface language, without *binnenkort*. |
 | Draft 0.36 | 2026-11-10 | GD-46 (M7.3, the accessibility pass): where the focus goes after a redraw, when a view opens, and with a notice; placeholder text `#8F8F8F`; the tabs name their panels. GD-44 amended (the owner): each field refers to its explanation, and F1 opens it from the keyboard. |
 | Draft 0.35 | 2026-11-10 | GD-45: *Over* states that only `https://zangbundel.nl` is the manager (securityAssessment SR-08, SF-24). |
 | Draft 0.34 | 2026-11-10 | GD-32: the narrow page no longer cuts off its top on a phone. |

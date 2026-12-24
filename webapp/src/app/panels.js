@@ -13,6 +13,7 @@ import { VERSION } from './version.js';
 export const LINKS = Object.freeze({
   appStore: 'https://apps.apple.com/app/zangbundel/id6843350688',
   play: 'https://play.google.com/store/apps/details?id=nl.pe1mew.zangbundel.app',
+  fdroid: 'https://f-droid.org/packages/nl.pe1mew.zangbundel.app/',
   apk: 'https://github.com/pe1mew/Zangbundel/releases/latest',
   appRepo: 'https://github.com/pe1mew/Zangbundel',
   managerRepo: 'https://github.com/pe1mew/Zangbundel-bibliotheek-manager',
@@ -39,7 +40,7 @@ function storeBadge(lang, href, kind, label) {
 
 /**
  * GD-15, GD-35, GD-49: the Zangbundel app's panel content, also on the narrow page (GD-32). The App Store
- * badge first, then Google Play, both in the interface language; F-Droid's greyed with *binnenkort*.
+ * badge first, then Google Play and F-Droid, each in the interface language.
  */
 export function androidContent(lang) {
   const ext = (href, text) => extLink(href, text, t(lang, 'newTab'));
@@ -47,10 +48,7 @@ export function androidContent(lang) {
     el('div', { class: 'badges' }, [
       storeBadge(lang, LINKS.appStore, 'as', 'asBadge'),
       storeBadge(lang, LINKS.play, 'gp', 'playBadge'),
-      el('span', { class: 'soonbadge' }, [
-        el('span', { class: 'fdroid', role: 'img', 'aria-label': t(lang, 'fdroidBadge') }, []),
-        el('span', { class: 'soonlabel' }, [t(lang, 'soon')]),
-      ]),
+      storeBadge(lang, LINKS.fdroid, 'fd', 'fdroidBadge'),
     ]),
     el('p', {}, [t(lang, 'appsLine')]),
     el('p', {}, tParts(lang, 'apkLine', { link: ext(LINKS.apk, 'GitHub') })),
@@ -66,7 +64,7 @@ export function androidContent(lang) {
         el('p', {}, [ext(LINKS.managerRepo, t(lang, 'managerWord'))]),
       ]),
     ]),
-    el('p', { class: 'muted small storetm' }, [t(lang, 'storeTm')]),   // GD-49: Apple's and Google's trademark lines
+    el('p', { class: 'muted small storetm' }, [t(lang, 'storeTm')]),   // GD-49: the trademark lines and the credit for F-Droid's badge
   ];
 }
 

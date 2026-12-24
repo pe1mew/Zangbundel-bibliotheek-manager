@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+- **Version `0.3.4-dev.1`** for the first trial towards 0.3.4 on the test instance: F-Droid's badge as a link (GD-49).
+- **F-Droid's badge is a link** (webappGUI draft 0.45, GD-49 amended): the Zangbundel app is in F-Droid (0.7.0, since 2026-12-23), so the third badge of the *Zangbundel-app* panel is no longer greyed with *binnenkort*. It comes in the interface language, from F-Droid's current files (the Dutch one now reads *Ontdek het op F-Droid*), and the panel credits it (F-Droid, CC BY-SA 3.0). The mock follows; `license.md` and `NOTICE` list the files.
+- **The wiki and the privacy statement name F-Droid** (nl, en, de; the statement also in `maintenance/`).
+
+### Fixed
+- The space above the panel's trademark lines, which the dialog's own paragraph rule took away.
+
 ## [0.3.3] - 2026-12-14
 
 A release of the manager on `zangbundel.nl` now that the Zangbundel app is public on the App Store and Google Play, tried as `0.3.3-dev.1` on the test instance. The *Zangbundel-app* panel shows both stores' badges and says which app imports libraries (webappGUI GD-49); the wiki and the privacy statement name both stores. The gate is in `design/test-results/2026-12-14-release-gate-0.3.3.md`.
